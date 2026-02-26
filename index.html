@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="DESCRIPTION META TAG">
+  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
+  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
+  <meta property="og:url" content="URL OF THE WEBSITE"/>
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/image/your_banner_image.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+
+
+  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
+  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>Think-Before-Draw</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
+  
+  <style>
+    body {
+      font-size: 1.1rem;
+    }
+    .title {
+      font-size: 2.5rem !important;
+    }
+    .title.is-1 {
+      font-size: 3.5rem !important;
+    }
+    .title.is-3 {
+      font-size: 2rem !important;
+    }
+    .title.is-4 {
+      font-size: 1.6rem !important;
+    }
+    .content p {
+      font-size: 1.15rem;
+    }
+  </style>
+</head>
+<body>
+
+
+  <section class="hero" style="padding: 1.5rem 0 0.5rem 0;">
+    <div class="hero-body" style="padding: 1rem 1.5rem;">
+      <div class="container" style="max-width: 1600px;">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Think-Before-Draw: </h1>
+            <h3 class="title is-3 publication-title">Decomposing Emotion Semantics & Fine-Grained Controllable Expressive Talking Head Synthesis </h3>
+            
+            <div class="column has-text-centered" style="margin-top: 1.5rem; padding: 0;">
+              <div class="publication-links">
+                <!-- Arxiv PDF link -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2507.12761" target="_blank"
+                  class="external-link button is-medium is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- Image GIFs -->
+<section class="section" style="padding: 1rem 1.5rem 2rem 1.5rem;">
+  <div class="container" style="max-width: 1600px;">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Demo Visualizations</h2>
+
+    <!-- 竖向堆叠两个 GIF，并水平居中 -->
+    <div class="columns is-flex-direction-column has-text-centered">
+      <div class="column">
+        <img src="static/images/demo2.gif" alt="GIF 1" style="width: 90%; height: auto;">
+      </div>
+      <div class="column">
+        <img src="static/images/demo.gif" alt="GIF 2" style="width: 90%; height: auto;">
+      </div>
+    </div>
+
+    <!-- 统一描述 -->
+    <!-- <p class="has-text-centered">GIF Description: A unified explanation for both GIFs.</p> -->
+  </div>
+</section>
+
+<!-- Paper abstract -->
+<section class="section hero is-light" style="padding: 2rem 1.5rem;">
+  <div class="container" style="max-width: 1600px;">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3" style="margin-bottom: 1.5rem;">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Emotional talking-head generation has emerged as a pivotal research area at the intersection of computer vision and multimodal artificial intelligence, with its core value lying in enhancing human-computer interaction through immersive and empathetic engagement. Existing approaches typically replicate expressions from input videos or rely on predefined discrete emotion labels, oversimplifying the dynamic complexity of real facial muscle movements and thus failing to achieve natural emotional expressiveness. This study proposes the Think-Before-Draw framework to address two key challenges: (1) In-depth semantic parsing of emotions—by innovatively introducing Chain-of-Thought (CoT), abstract emotion labels are transformed into physiologically grounded facial muscle movement descriptions, enabling the mapping from high-level semantics to actionable motion features; and (2) Fine-grained expressiveness optimization—inspired by artists’ portrait painting process, a progressive guidance denoising strategy is proposed, employing a "global emotion localization—local muscle control" mechanism to refine micro-expression dynamics in generated videos. 
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+<!-- Method Overview -->
+<section class="section" style="padding: 2rem 1.5rem;">
+  <div class="container" style="max-width: 1600px;">
+    <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Method Overview</h2>
+
+    <div id="results-carousel" class="carousel results-carousel">  
+      <!-- Item 1 -->
+      <div class="item">
+        <img src="static/images/demo1.png" alt="MY ALT TEXT"/>
+        <h2 class="subtitle has-text-centered">The overview of Think-Before-Draw.</h2>
+        <div class="pagination-container"></div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="item">
+        <img src="static/images/demo4.png" alt="MY ALT TEXT"/>
+        <h2 class="subtitle has-text-centered">Chain-of-Thought Facial Animation & Progressive Guidance Denoising Process</h2>
+        <div class="pagination-container"></div>
+      </div>
+    </div>
+
+    <!-- 文字说明 -->
+    <div class="columns is-centered">
+      <div class="column content has-text-justified">
+        <p>
+          We introduce Think-Before-Draw, a novel framework that integrates CoT with a progressive guidance denoising strategy, which achieving fine-grained emotional talking-head video generation under text guidance.
+        </p>
+        <p>
+          To addressing the challenge of mapping emotional semantics to visual expression, the innovative introduction of CoT technology transforms abstract emotional labels into physiologically grounded facial muscle movement descriptions through multi-step analysis.
+        </p>
+        <p>
+          To enhancing the emotional expressiveness and naturalness of generated videos, a progressive guidance denoising strategy is proposed, employing a "global emotion localization—local muscle control" mechanism. 
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- End Method Overview -->
+
+
+
+<!-- Youtube video -->
+<section class="hero is-small is-light" style="padding: 2rem 1.5rem;">
+  <div class="hero-body" style="padding: 1.5rem 1.5rem;">
+    <div class="container" style="max-width: 1600px;">
+      <!-- Paper video. -->
+      <h2 class="title is-3 has-text-centered" style="margin-bottom: 2rem;">Demo</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+        
+        <!-- MEAD Videos -->
+        <h3 class="title is-4 has-text-centered mt-6">Emotional MEAD Examples</h3>
+
+        <div class="columns is-multiline is-variable is-0">
+          <!-- Row 1 -->
+          <div class="column is-full">
+            <div class="columns">
+
+              <!-- Text Column -->
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Angry</p>
+              </div>
+
+              <!-- Video Container -->
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <!-- Video 1 -->
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/ang-1-412.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <!-- Video 2 -->
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/ang-2-.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <!-- Video 3 -->
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/ang-3 (online-video-cutter.com).mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Sad</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sad-1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sad-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sad-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Happy</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/hap-1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/hap-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/hap-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Row 4 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Contempt</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/con-1 (online-video-cutter.com).mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/con-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/con-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 5 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Fear</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/fear-1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/fear-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/fear-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 6 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Disgust</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/dis-1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/dis-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/dis-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 7 -->
+          <div class="column is-full">
+            <div class="columns">
+              <div class="column is-2" style="display: flex; align-items: center; justify-content: flex-end;">
+                <p class="content">Surprise</p>
+              </div>
+              <div class="column is-10">
+                <div class="columns is-variable is-0">
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sur-1.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sur-2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+
+                  <div class="column is-one-third">
+                    <div class="publication-video">
+                      <video controls width="80%">
+                        <source src="static/videos/mead/sur-3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <!-- HDTF Videos -->
+        <h3 class="title is-4 has-text-centered mt-6">Neutrual HDTF Examples</h3>
+        <div class="columns is-multiline is-variable is-0">
+          <!-- Video 1 -->
+          <div class="column is-one-quarter">
+            <div class="publication-video">
+              <video controls width="80%">
+                <source src="static/videos/hdtf-1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            
+          </div>
+        
+          <!-- Video 2 -->
+          <div class="column is-one-quarter">
+            <div class="publication-video">
+              <video controls width="80%">
+                <source src="static/videos/hdtf-2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            
+          </div>
+        
+          <!-- Video 3 -->
+          <div class="column is-one-quarter">
+            <div class="publication-video">
+              <video controls width="80%">
+                <source src="static/videos/hdtf-3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+
+          <!-- Video 4 -->
+          <div class="column is-one-quarter">
+            <div class="publication-video">
+              <video controls width="80%">
+                <source src="static/videos/hdtf-4.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End youtube video -->
+
+
+
+
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX" style="padding: 2rem 1.5rem;">
+    <div class="container content" style="max-width: 1600px;">
+      <h2 class="title" style="margin-bottom: 1.5rem;">BibTeX</h2>
+      <pre><code>@misc{shi2025thinkbeforedrawdecomposingemotionsemantics,
+      title={Think-Before-Draw: Decomposing Emotion Semantics & Fine-Grained Controllable Expressive Talking Head Generation}, 
+      author={Hanlei Shi and Leyuan Qu and Yu Liu and Di Gao and Yuhua Zheng and Taihao Li},
+      year={2025},
+      eprint={2507.12761},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2507.12761}, 
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
